@@ -1,0 +1,48 @@
+// Add these measures to the Marketing table in Power BI, one at a time.
+Customer Count = COUNTROWS('Marketing')
+
+Total Spending = SUM('Marketing'[TotalSpending])
+
+Average Spending = DIVIDE([Total Spending], [Customer Count], 0)
+
+Campaign Response Rate = DIVIDE(SUM('Marketing'[Response]), [Customer Count], 0)
+
+Average Income = AVERAGE('Marketing'[Income])
+
+// Use this measure in a scatter chart's Y axis, grouped by ID, if needed.
+Customer Spending = SUM('Marketing'[TotalSpending])
+
+// Create the next TWO expressions as calculated tables, not measures.
+Correlation X = DATATABLE("Attribute", STRING, {
+    {"Income"}, {"Age"}, {"Recency"}, {"TotalSpending"}, {"TotalPurchases"},
+    {"TotalChildren"}, {"Customer_Tenure_Days"}, {"NumWebVisitsMonth"}
+})
+
+Correlation Y = 'Correlation X'
+
+// Create this as a measure. Keep both attribute tables disconnected.
+// Matrix: Correlation X[Attribute] on rows, Correlation Y[Attribute] on columns.
+// Unlike the M refresh-time correlation table, this responds to Marketing slicers.
+Pearson Correlation =
+VAR XName = SELECTEDVALUE('Correlation X'[Attribute])
+VAR YName = SELECTEDVALUE('Correlation Y'[Attribute])
+VAR Points = ADDCOLUMNS('Marketing',
+    "_X", SWITCH(XName,
+        "Income", 'Marketing'[Income], "Age", 'Marketing'[Age],
+        "Recency", 'Marketing'[Recency], "TotalSpending", 'Marketing'[TotalSpending],
+        "TotalPurchases", 'Marketing'[TotalPurchases], "TotalChildren", 'Marketing'[TotalChildren],
+        "Customer_Tenure_Days", 'Marketing'[Customer_Tenure_Days],
+        "NumWebVisitsMonth", 'Marketing'[NumWebVisitsMonth]),
+    "_Y", SWITCH(YName,
+        "Income", 'Marketing'[Income], "Age", 'Marketing'[Age],
+        "Recency", 'Marketing'[Recency], "TotalSpending", 'Marketing'[TotalSpending],
+        "TotalPurchases", 'Marketing'[TotalPurchases], "TotalChildren", 'Marketing'[TotalChildren],
+        "Customer_Tenure_Days", 'Marketing'[Customer_Tenure_Days],
+        "NumWebVisitsMonth", 'Marketing'[NumWebVisitsMonth]))
+VAR N = COUNTROWS(Points)
+VAR XTotal = SUMX(Points, [_X])
+VAR YTotal = SUMX(Points, [_Y])
+VAR Numerator = N * SUMX(Points, [_X] * [_Y]) - XTotal * YTotal
+VAR VX = MAX(0, N * SUMX(Points, [_X] * [_X]) - XTotal * XTotal)
+VAR VY = MAX(0, N * SUMX(Points, [_Y] * [_Y]) - YTotal * YTotal)
+RETURN IF(ISBLANK(XName) || ISBLANK(YName), BLANK(), DIVIDE(Numerator, SQRT(VX * VY)))

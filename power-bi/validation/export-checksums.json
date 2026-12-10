@@ -1,0 +1,26 @@
+{
+  "status": "value parity passed",
+  "rows": 2236,
+  "columns": 38,
+  "checked_cells": 84968,
+  "export_origin": "Native ADOMD query of Power BI Desktop model after Power Query refresh from original CSV",
+  "partition_source": "MarketingPipeline[Cleaned]",
+  "export_sha256": "728fe209502c305d0f334844e40f3d669a40fefbbfd5e1415cfbab55e9c2c84a",
+  "cleaned_sha256": "5c6e3e5ae35fbac3ad7c78d6313b4b23b4a47a0986d2395e30a1870f7ceb58e3",
+  "row_order": "Normalized to previous cleaned-file ID order; every exported value verified",
+  "model_totals": {
+    "customers": 2236,
+    "total_spending": 1354986,
+    "response_rate": 0.14937388193202147,
+    "income_spending_pearson": 0.78937583616397
+  },
+  "native_model_api": "Microsoft.PowerBI.Tabular.dll and Microsoft.PowerBI.AdomdClient.dll from installed Desktop",
+  "limitations": "Value parity does not independently prove application provenance; observed Desktop refresh and native partition check supply that evidence.",
+  "presentation_update": {
+    "card_labels_adjusted": 9,
+    "report_pages": 3,
+    "pbix_sha256": "01d44f194948002119d0b6f857f4441f5cbd6bdad5baa578618dc0de203c26d9",
+    "native_pdf_sha256": "016867907cfbeb0bed726d7ec9daea6fe5dbed32a609af3033af64f724da34c0",
+    "note": "User-resized cards preserved in the native PBIX and synchronized editable report source."
+  }
+}
